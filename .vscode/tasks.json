@@ -1,0 +1,70 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "编译当前文件 (cl)",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.vscode\\build.bat",
+            "args": ["${file}"],
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "problemMatcher": {
+                "base": "$msCompile",
+                "fileLocation": ["autoDetect", "${workspaceFolder}"]
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "编译指定文件 (输入文件名)",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.vscode\\build.bat",
+            "args": ["${workspaceFolder}\\${input:cppFile}"],
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "problemMatcher": {
+                "base": "$msCompile",
+                "fileLocation": ["autoDetect", "${workspaceFolder}"]
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "运行当前文件",
+            "type": "shell",
+            "command": "${workspaceFolder}\\build\\${fileBasenameNoExtension}.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "编译当前文件 (cl)",
+            "problemMatcher": [],
+            "group": "test"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "cppFile",
+            "type": "promptString",
+            "description": "要编译的 .cpp 文件（相对路径，如 1001.cpp 或 day2/1002.cpp）",
+            "default": "main.cpp"
+        }
+    ]
+}

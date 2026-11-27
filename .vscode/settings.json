@@ -1,0 +1,13 @@
+{
+    "terminal.integrated.profiles.windows": {
+        "MSVC x64 (cl)": {
+            "path": "cmd.exe",
+            "args": ["/k", "D:\\VisualStudio\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat"]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.env.windows": {
+        "Path": "D:\\Workspace\\winlibs\\mingw64\\bin;${env:Path}"
+    },
+    "files.encoding": "utf8"
+}

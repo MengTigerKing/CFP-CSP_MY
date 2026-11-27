@@ -1,0 +1,22 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "MSVC x64",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "D:/VisualStudio/Community/VC/Tools/MSVC/14.51.36231/include",
+                "D:/Windows Kits/10/Include/10.0.26100.0/ucrt",
+                "D:/Windows Kits/10/Include/10.0.26100.0/shared",
+                "D:/Windows Kits/10/Include/10.0.26100.0/um",
+                "D:/Windows Kits/10/Include/10.0.26100.0/winrt"
+            ],
+            "defines": ["_DEBUG", "UNICODE", "_UNICODE"],
+            "windowsSdkVersion": "10.0.26100.0",
+            "compilerPath": "D:/VisualStudio/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-msvc-x64"
+        }
+    ]
+}

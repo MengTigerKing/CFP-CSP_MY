@@ -1,0 +1,61 @@
+头文件
+#include <iostream>
+#include <cmath>
+#include <algorithm>
+#include <cstdio>
+
+cmath的一些有用的函数
+四舍五入
+round(n)
+向上取整
+ceil(n)
+向下取整
+floor(n)
+向零取整
+trunc(n)
+
+二分查找
+while(left<=right){
+    long long mid = (right+left)/2;
+    if(check(mid)){
+        ans = mid;
+        left = mid + 1;
+    }
+    else{
+        right = mid -1;
+    }
+}
+
+
+
+
+容器相关:
+指定一个k行k列的二维数组
+vector<vector<double>> x(k,vector<double>(k));
+
+如果像表示几位小数可以引用C语言的库
+#include <cstdio>
+然后printf("%.3lf",points[i].y);//表示保卫三位小数
+
+0-1背包模板
+// N 是物品数量，V 是背包容量
+// weight[i] 是物品体积，value[i] 是物品价值
+int dp[V + 1] = {0}; // 默认全部初始化为0
+
+for (int i = 0; i < N; i++) {
+    if(weight(i)>V){
+        continue;
+    }
+    for (int j = V; j >= weight[i]; j--) { // 核心：倒序遍历！
+        dp[j] = max(dp[j], dp[j - weight[i]] + value[i]);
+    }
+}
+// 最终答案是 dp[V]
+
+什么时候乘以100或者1000的进行小数的方法
+1.需要把小数当作"数组下标"时，
+例如0，1背包里面的V变成了小数，就需要用V*100进行放大
+2.题目明确规定了恰好几位小数，此时乘以对应的100/1000就能恰好转换成整数
+3.需要精确判断两个小数是否完全相等
+4.涉及大百分比的计算的似乎后
+
