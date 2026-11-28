@@ -59,3 +59,15 @@ for (int i = 0; i < N; i++) {
 3.需要精确判断两个小数是否完全相等
 4.涉及大百分比的计算的似乎后
 
+排序(结构体里面的某一个参数进行整体结构体的排序)lambda表达式
+ sort(taskL.begin(),taskL.end(),
+        [](const Task& a,const Task& b){
+            return a.rate>b.rate;
+        });
+
+如果比较结构体里的多个成员,按多个字段排序,例如先按age,age相同再按name
+std::sort(people.begin(), people.end(),
+          [](const Person& a, const Person& b) {
+              return std::tie(a.age, a.name) < std::tie(b.age, b.name);
+          });
+
