@@ -26,7 +26,8 @@ while(left<=right){
     }
 }
 
-
+//保留几位小数x，下面是保留六位
+cout << fixed << setprecision(6) << x ;
 
 
 容器相关:
@@ -40,7 +41,16 @@ vector<vector<double>> x(k,vector<double>(k));
 0-1背包模板
 // N 是物品数量，V 是背包容量
 // weight[i] 是物品体积，value[i] 是物品价值
-int dp[V + 1] = {0}; // 默认全部初始化为0
+
+//两种0，1背包情况
+//1.不要求V全部装满，则默认全部初始化为0
+vector<int> dp(V+1,0);// 默认全部初始化为0
+
+//2.求恰好装满V的最大价值，题目特征:题目要求必须刚好凑出某个数值，
+//或者要明确知道，剩下的容量,则dp[0]为0,其余初始化为无穷负值
+vector<int> dp(V+1,-1e9);
+dp[0] = 0;
+
 
 for (int i = 0; i < N; i++) {
     if(weight(i)>V){
